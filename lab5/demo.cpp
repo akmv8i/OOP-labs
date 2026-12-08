@@ -4,7 +4,7 @@
 int main() {
     setlocale(LC_ALL, "Russian");
 
-    cout << "1. Ïåðåãðóçêà ôóíêöèè Add" << endl;
+    cout << "1. ÐŸÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° Ñ„ÑƒÐ½ÐºÑ†Ð¸Ð¸ Add" << endl;
     CMPLX z1(2.0f, 3.0f);
     cout << "z1 = "; z1.Print(); cout << endl;
 
@@ -14,7 +14,7 @@ int main() {
     CMPLX res2 = z1.Add(1.0f, -2.0f);
     cout << "z1.Add(1.0f, -2.0f) = "; res2.Print(); cout << endl;
 
-    cout << "\n2. Ïåðåãðóçêà îïåðàòîðîâ +, -, *, /" << endl;
+    cout << "\n2. ÐŸÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° Ð¾Ð¿ÐµÑ€Ð°Ñ‚Ð¾Ñ€Ð¾Ð² +, -, *, /" << endl;
     CMPLX a(4.0f, 3.0f);
     CMPLX b(1.0f, 2.0f);
     cout << "a = "; a.Print(); cout << endl;
@@ -26,36 +26,36 @@ int main() {
     cout << "a * 2.0 = "; (a * 2.0f).Print(); cout << endl;
     cout << "a / b = "; (a / b).Print(); cout << endl;
 
-    cout << "\n3. Ïåðåãðóçêà ++ è --" << endl;
+    cout << "\n3. ÐŸÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° ++ Ð¸ --" << endl;
     CMPLX c = a;
     cout << "c = "; c.Print(); cout << endl;
 
     cout << "++c = "; (++c).Print(); cout << endl;
     cout << "c++ = "; (c++).Print(); cout << endl;
-    cout << "c ïîñëå c++ = "; c.Print(); cout << endl;
+    cout << "c Ð¿Ð¾ÑÐ»Ðµ c++ = "; c.Print(); cout << endl;
 
     cout << "--c = "; (--c).Print(); cout << endl;
     cout << "c-- = "; (c--).Print(); cout << endl;
-    cout << "c ïîñëå c-- = "; c.Print(); cout << endl;
+    cout << "c Ð¿Ð¾ÑÐ»Ðµ c-- = "; c.Print(); cout << endl;
 
-    cout << "\n4. Ïåðåãðóçêà îïåðàòîðîâ ñðàâíåíèÿ" << endl;
+    cout << "\n4. ÐŸÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° Ð¾Ð¿ÐµÑ€Ð°Ñ‚Ð¾Ñ€Ð¾Ð² ÑÑ€Ð°Ð²Ð½ÐµÐ½Ð¸Ñ" << endl;
     cout << "a == b: " << (a == b) << endl;
-    cout << "a != b (÷åðåç ==): " << !(a == b) << endl;
+    cout << "a != b (Ñ‡ÐµÑ€ÐµÐ· ==): " << !(a == b) << endl;
     cout << "a > b:  " << (a > b) << endl;
     cout << "a < b:  " << (a < b) << endl;
     cout << "a >= b: " << (a >= b) << endl;
     cout << "a <= b: " << (a <= b) << endl;
 
-    cout << "\n5. Ïåðåãðóçêà ( ) è [ ]" << endl;
-    cout << "Ìîäóëü a (a()): " << a() << endl;
+    cout << "\n5. ÐŸÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° ( ) Ð¸ [ ]" << endl;
+    cout << "ÐœÐ¾Ð´ÑƒÐ»ÑŒ a (a()): " << a() << endl;
     cout << "a[0] = " << a[0] << endl;
     cout << "a[1] = " << a[1] << endl;
 
-    cout << "\n6. Ïåðåãðóçêà new è delete" << endl;
+    cout << "\n6. ÐŸÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° new Ð¸ delete" << endl;
     CMPLX* p = new CMPLX(5.0f, 6.0f);
-    cout << "Ñîçäàí îáúåêò ÷åðåç new: "; p->Print(); cout << endl;
+    cout << "Ð¡Ð¾Ð·Ð´Ð°Ð½ Ð¾Ð±ÑŠÐµÐºÑ‚ Ñ‡ÐµÑ€ÐµÐ· new: "; p->Print(); cout << endl;
     delete p;
 
-    cout << "\nÏðîãðàììà çàâåðøåíà." << endl;
+    cout << "\nÐŸÑ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ð° Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð°." << endl;
     return 0;
 }

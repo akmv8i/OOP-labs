@@ -35,7 +35,7 @@ FloatArray::FloatArray(const FloatArray& other) {
 FloatArray::~FloatArray() {
     delete[] topPtrs;
     delete[] data;
-    cout << "Îáúåêò óíè÷òîæåí." << endl;
+    cout << "ÐžÐ±ÑŠÐµÐºÑ‚ ÑƒÐ½Ð¸Ñ‡Ñ‚Ð¾Ð¶ÐµÐ½." << endl;
 }
 
 FloatArray& FloatArray::operator=(const FloatArray& other) {
@@ -60,9 +60,9 @@ FloatArray& FloatArray::operator=(const FloatArray& other) {
 }
 
 void FloatArray::FillFromConsole() {
-    cout << "Ââåäèòå " << size << " âåùåñòâåííûõ ÷èñåë:\n";
+    cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ " << size << " Ð²ÐµÑ‰ÐµÑÑ‚Ð²ÐµÐ½Ð½Ñ‹Ñ… Ñ‡Ð¸ÑÐµÐ»:\n";
     for (int i = 0; i < size; ++i) {
-        cout << "  ×èñëî #" << (i + 1) << ": ";
+        cout << "  Ð§Ð¸ÑÐ»Ð¾ #" << (i + 1) << ": ";
         cin >> data[i];
     }
 }
@@ -94,45 +94,45 @@ void FloatArray::FindTop10() {
 }
 
 void FloatArray::PrintArray() const {
-    cout << "Èñõîäíûé ìàññèâ (" << size << " ýëåìåíòîâ):\n";
+    cout << "Ð˜ÑÑ…Ð¾Ð´Ð½Ñ‹Ð¹ Ð¼Ð°ÑÑÐ¸Ð² (" << size << " ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð²):\n";
     for (int i = 0; i < size; ++i) {
-        cout << "  " << setw(2) << (i + 1) << ") çíà÷åíèå = "
+        cout << "  " << setw(2) << (i + 1) << ") Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ = "
             << setw(10) << data[i]
-            << "   àäðåñ = " << static_cast<void*>(&data[i]) << "\n";
+            << "   Ð°Ð´Ñ€ÐµÑ = " << static_cast<void*>(&data[i]) << "\n";
     }
 }
 
 void FloatArray::PrintTopPtrs() const {
-    cout << "Óêàçàòåëè íà 10 íàèáîëüøèõ ýëåìåíòîâ:\n";
+    cout << "Ð£ÐºÐ°Ð·Ð°Ñ‚ÐµÐ»Ð¸ Ð½Ð° 10 Ð½Ð°Ð¸Ð±Ð¾Ð»ÑŒÑˆÐ¸Ñ… ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð²:\n";
     for (int i = 0; i < 10; ++i) {
         cout << "  " << setw(2) << (i + 1) << ") ";
         if (topPtrs[i] != nullptr)
-            cout << "çíà÷åíèå = " << setw(10) << *topPtrs[i]
-            << "   àäðåñ = " << static_cast<void*>(topPtrs[i]) << "\n";
+            cout << "Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ = " << setw(10) << *topPtrs[i]
+            << "   Ð°Ð´Ñ€ÐµÑ = " << static_cast<void*>(topPtrs[i]) << "\n";
         else
-            cout << "íå çàäàí (nullptr)\n";
+            cout << "Ð½Ðµ Ð·Ð°Ð´Ð°Ð½ (nullptr)\n";
     }
 }
 
 void FloatArray::ModifyViaPtr(int index, float newValue) {
     if (index < 0 || index >= 10 || topPtrs[index] == nullptr) return;
     *topPtrs[index] = newValue;
-    cout << "Çíà÷åíèå #" << (index + 1) << " èçìåíåíî íà " << newValue << "\n";
+    cout << "Ð—Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ #" << (index + 1) << " Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¾ Ð½Ð° " << newValue << "\n";
 }
 
-//ïåðåãðóçêà new/delete
+//Ð¿ÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° new/delete
 
 void* FloatArray::operator new(size_t size) {
-    cout << "Âûäåëÿþ " << size << " áàéò\n";
+    cout << "Ð’Ñ‹Ð´ÐµÐ»ÑÑŽ " << size << " Ð±Ð°Ð¹Ñ‚\n";
     void* p = malloc(size);
     if (!p) {
-        cout << "Îøèáêà: ïàìÿòü íå âûäåëåíà\n";
+        cout << "ÐžÑˆÐ¸Ð±ÐºÐ°: Ð¿Ð°Ð¼ÑÑ‚ÑŒ Ð½Ðµ Ð²Ñ‹Ð´ÐµÐ»ÐµÐ½Ð°\n";
         exit(1);
     }
     return p;
 }
 
 void FloatArray::operator delete(void* p) {
-    cout << "Îñâîáîæäàþ ïàìÿòü\n";
+    cout << "ÐžÑÐ²Ð¾Ð±Ð¾Ð¶Ð´Ð°ÑŽ Ð¿Ð°Ð¼ÑÑ‚ÑŒ\n";
     free(p);
 }

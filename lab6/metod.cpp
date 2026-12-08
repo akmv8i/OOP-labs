@@ -26,7 +26,7 @@ void IntArray::print() const {
 
 void IntArray::solve() const {
     int count = 0;
-    cout << "×èñëà, êîòîðûå ìåíüøå è ïðåäûäóùåãî, è ïîñëåäóþùåãî: ";
+    cout << "Ð§Ð¸ÑÐ»Ð°, ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ðµ Ð¼ÐµÐ½ÑŒÑˆÐµ Ð¸ Ð¿Ñ€ÐµÐ´Ñ‹Ð´ÑƒÑ‰ÐµÐ³Ð¾, Ð¸ Ð¿Ð¾ÑÐ»ÐµÐ´ÑƒÑŽÑ‰ÐµÐ³Ð¾: ";
     for (int i = 1; i < size - 1; i++) {
         if (data[i] < data[i - 1] && data[i] < data[i + 1]) {
             cout << data[i] << " ";
@@ -34,7 +34,7 @@ void IntArray::solve() const {
         }
     }
     cout << endl;
-    cout << "Êîëè÷åñòâî òàêèõ ÷èñåë: " << count << endl;
+    cout << "ÐšÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ñ‚Ð°ÐºÐ¸Ñ… Ñ‡Ð¸ÑÐµÐ»: " << count << endl;
 }
 
 template <class T, int size>
@@ -68,7 +68,7 @@ void ArrayProcessor<T, size>::print() const {
 template <class T, int size>
 void ArrayProcessor<T, size>::solve() const {
     int count = 0;
-    cout << "Ýëåìåíòû, êîòîðûå ìåíüøå è ïðåäûäóùåãî, è ïîñëåäóþùåãî: ";
+    cout << "Ð­Ð»ÐµÐ¼ÐµÐ½Ñ‚Ñ‹, ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ðµ Ð¼ÐµÐ½ÑŒÑˆÐµ Ð¸ Ð¿Ñ€ÐµÐ´Ñ‹Ð´ÑƒÑ‰ÐµÐ³Ð¾, Ð¸ Ð¿Ð¾ÑÐ»ÐµÐ´ÑƒÑŽÑ‰ÐµÐ³Ð¾: ";
     for (int i = 1; i < size - 1; i++) {
         if (data[i] < data[i - 1] && data[i] < data[i + 1]) {
             cout << data[i] << " ";
@@ -76,7 +76,7 @@ void ArrayProcessor<T, size>::solve() const {
         }
     }
     cout << endl;
-    cout << "Êîëè÷åñòâî òàêèõ ýëåìåíòîâ: " << count << endl;
+    cout << "ÐšÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ñ‚Ð°ÐºÐ¸Ñ… ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð²: " << count << endl;
 }
 
 template class ArrayProcessor<double, 9>;
@@ -113,29 +113,29 @@ bool isChar(const string& s) {
 int readInt() {
     string s;
     while (true) {
-        cout << "Ââåäèòå öåëîå ÷èñëî (áåç òî÷êè): ";
+        cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ñ†ÐµÐ»Ð¾Ðµ Ñ‡Ð¸ÑÐ»Ð¾ (Ð±ÐµÐ· Ñ‚Ð¾Ñ‡ÐºÐ¸): ";
         cin >> s;
         if (isInteger(s)) return stoi(s);
-        cout << "Îøèáêà! Íóæíî öåëîå ÷èñëî áåç òî÷êè. Ïîïðîáóéòå ñíîâà." << endl;
+        cout << "ÐžÑˆÐ¸Ð±ÐºÐ°! ÐÑƒÐ¶Ð½Ð¾ Ñ†ÐµÐ»Ð¾Ðµ Ñ‡Ð¸ÑÐ»Ð¾ Ð±ÐµÐ· Ñ‚Ð¾Ñ‡ÐºÐ¸. ÐŸÐ¾Ð¿Ñ€Ð¾Ð±ÑƒÐ¹Ñ‚Ðµ ÑÐ½Ð¾Ð²Ð°." << endl;
     }
 }
 
 double readDouble() {
     string s;
     while (true) {
-        cout << "Ââåäèòå âåùåñòâåííîå ÷èñëî (ñ òî÷êîé, íàïðèìåð 1.5): ";
+        cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð²ÐµÑ‰ÐµÑÑ‚Ð²ÐµÐ½Ð½Ð¾Ðµ Ñ‡Ð¸ÑÐ»Ð¾ (Ñ Ñ‚Ð¾Ñ‡ÐºÐ¾Ð¹, Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€ 1.5): ";
         cin >> s;
         if (isDouble(s)) return stod(s);
-        cout << "Îøèáêà! Íóæíî ÷èñëî ñ òî÷êîé. Ïîïðîáóéòå ñíîâà." << endl;
+        cout << "ÐžÑˆÐ¸Ð±ÐºÐ°! ÐÑƒÐ¶Ð½Ð¾ Ñ‡Ð¸ÑÐ»Ð¾ Ñ Ñ‚Ð¾Ñ‡ÐºÐ¾Ð¹. ÐŸÐ¾Ð¿Ñ€Ð¾Ð±ÑƒÐ¹Ñ‚Ðµ ÑÐ½Ð¾Ð²Ð°." << endl;
     }
 }
 
 char readChar() {
     string s;
     while (true) {
-        cout << "Ââåäèòå îäíó áóêâó: ";
+        cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð¾Ð´Ð½Ñƒ Ð±ÑƒÐºÐ²Ñƒ: ";
         cin >> s;
         if (isChar(s)) return s[0];
-        cout << "Îøèáêà! Íóæíà îäíà áóêâà. Ïîïðîáóéòå ñíîâà." << endl;
+        cout << "ÐžÑˆÐ¸Ð±ÐºÐ°! ÐÑƒÐ¶Ð½Ð° Ð¾Ð´Ð½Ð° Ð±ÑƒÐºÐ²Ð°. ÐŸÐ¾Ð¿Ñ€Ð¾Ð±ÑƒÐ¹Ñ‚Ðµ ÑÐ½Ð¾Ð²Ð°." << endl;
     }
 }

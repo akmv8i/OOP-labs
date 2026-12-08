@@ -10,7 +10,7 @@ TextSorter::TextSorter()
     words = NULL;
     count = 0;
     capacity = 0;
-    cout << "Создан объект." << endl;
+    cout << "РЎРѕР·РґР°РЅ РѕР±СЉРµРєС‚." << endl;
 }
 
 TextSorter::~TextSorter()
@@ -19,13 +19,13 @@ TextSorter::~TextSorter()
         free(buffer);
     if (words != NULL)
         free(words);
-    cout << "Объект уничтожен." << endl;
+    cout << "РћР±СЉРµРєС‚ СѓРЅРёС‡С‚РѕР¶РµРЅ." << endl;
 }
 
-//задаем текст, копируем
+//Р·Р°РґР°РµРј С‚РµРєСЃС‚, РєРѕРїРёСЂСѓРµРј
 void TextSorter::SetText(const char* text)
 {
-    //освобождаем старый буфер, если был
+    //РѕСЃРІРѕР±РѕР¶РґР°РµРј СЃС‚Р°СЂС‹Р№ Р±СѓС„РµСЂ, РµСЃР»Рё Р±С‹Р»
     if (buffer != NULL)
         free(buffer);
 
@@ -33,7 +33,7 @@ void TextSorter::SetText(const char* text)
     buffer = (char*)calloc(len + 1, sizeof(char));
     if (buffer == NULL)
     {
-        cout << "Ошибка выделения памяти!" << endl;
+        cout << "РћС€РёР±РєР° РІС‹РґРµР»РµРЅРёСЏ РїР°РјСЏС‚Рё!" << endl;
         return;
     }
     memcpy(buffer, text, len+1);
@@ -62,52 +62,52 @@ int TextSorter::CountWords()
     }
     return wc;
 }
-//разбиваем текст на слова
+//СЂР°Р·Р±РёРІР°РµРј С‚РµРєСЃС‚ РЅР° СЃР»РѕРІР°
 void TextSorter::Split()
 {
     if (buffer == NULL)
     {
-        cout << "Текст не задан!" << endl;
+        cout << "РўРµРєСЃС‚ РЅРµ Р·Р°РґР°РЅ!" << endl;
         return;
     }
 
     int wordCount = CountWords();
     if (wordCount == 0)
     {
-        cout << "В тексте нет слов!" << endl;
+        cout << "Р’ С‚РµРєСЃС‚Рµ РЅРµС‚ СЃР»РѕРІ!" << endl;
     }
-    //выделяем память под массив указателей
+    //РІС‹РґРµР»СЏРµРј РїР°РјСЏС‚СЊ РїРѕРґ РјР°СЃСЃРёРІ СѓРєР°Р·Р°С‚РµР»РµР№
     if (words != NULL)
         free(words);
     words = (char**)calloc(wordCount, sizeof(char*));
     if (words == NULL)
     {
-        cout << "Ошибка выделения памяти!" << endl;
+        cout << "РћС€РёР±РєР° РІС‹РґРµР»РµРЅРёСЏ РїР°РјСЏС‚Рё!" << endl;
         return;
     }
     capacity = wordCount;
     count = 0;
 
-    //находим слова
+    //РЅР°С…РѕРґРёРј СЃР»РѕРІР°
     char* p = buffer;
     while (*p != '\0')
     {
-        //пропускаем пробелы
+        //РїСЂРѕРїСѓСЃРєР°РµРј РїСЂРѕР±РµР»С‹
         while (*p == ' ' || *p == '\t' || *p == '\n')
             p++;
 
         if (*p == '\0')
             break;
 
-        //запоминаем начало слова
+        //Р·Р°РїРѕРјРёРЅР°РµРј РЅР°С‡Р°Р»Рѕ СЃР»РѕРІР°
         words[count] = p;
         count++;
 
-        //до конца слова
+        //РґРѕ РєРѕРЅС†Р° СЃР»РѕРІР°
         while (*p != '\0' && *p != ' ' && *p != '\t' && *p != '\n')
             p++;
 
-        // Если не конец строки = '\0' 
+        // Р•СЃР»Рё РЅРµ РєРѕРЅРµС† СЃС‚СЂРѕРєРё = '\0' 
         if (*p != '\0')
         {
             *p = '\0';
@@ -116,17 +116,17 @@ void TextSorter::Split()
     }
 }
 
-//сортировка указателей по алфавиту (метод пузырька)
+//СЃРѕСЂС‚РёСЂРѕРІРєР° СѓРєР°Р·Р°С‚РµР»РµР№ РїРѕ Р°Р»С„Р°РІРёС‚Сѓ (РјРµС‚РѕРґ РїСѓР·С‹СЂСЊРєР°)
 void TextSorter::Sort()
 {
     for (int i = 0; i < count - 1; i++)
     {
         for (int j = 0; j < count - 1 - i; j++)
         {
-            //сравниваем слова на которые указывают указатели
+            //СЃСЂР°РІРЅРёРІР°РµРј СЃР»РѕРІР° РЅР° РєРѕС‚РѕСЂС‹Рµ СѓРєР°Р·С‹РІР°СЋС‚ СѓРєР°Р·Р°С‚РµР»Рё
             if (strcmp(words[j], words[j + 1]) > 0)
             {
-                //меняем местами указатели
+                //РјРµРЅСЏРµРј РјРµСЃС‚Р°РјРё СѓРєР°Р·Р°С‚РµР»Рё
                 char* temp = words[j];
                 words[j] = words[j + 1];
                 words[j + 1] = temp;
@@ -135,7 +135,7 @@ void TextSorter::Sort()
     }
 }
 
-//сортировка указателей по алфавиту (метод выбора)
+//СЃРѕСЂС‚РёСЂРѕРІРєР° СѓРєР°Р·Р°С‚РµР»РµР№ РїРѕ Р°Р»С„Р°РІРёС‚Сѓ (РјРµС‚РѕРґ РІС‹Р±РѕСЂР°)
 void TextSorter::SortSelection()
 {
     for (int i = 0; i < count - 1; i++)
@@ -148,7 +148,7 @@ void TextSorter::SortSelection()
         }
         if (minIdx != i)
         {
-            //меняем местами указатели
+            //РјРµРЅСЏРµРј РјРµСЃС‚Р°РјРё СѓРєР°Р·Р°С‚РµР»Рё
             char* temp = words[i];
             words[i] = words[minIdx];
             words[minIdx] = temp;
@@ -156,7 +156,7 @@ void TextSorter::SortSelection()
     }
 }
 
-//вывод слов в текущем порядке
+//РІС‹РІРѕРґ СЃР»РѕРІ РІ С‚РµРєСѓС‰РµРј РїРѕСЂСЏРґРєРµ
 void TextSorter::PrintWords()
 {
     for (int i = 0; i < count; i++)
@@ -164,14 +164,14 @@ void TextSorter::PrintWords()
     cout << endl;
 }
 
-//вывод слов в алфавитном порядке
+//РІС‹РІРѕРґ СЃР»РѕРІ РІ Р°Р»С„Р°РІРёС‚РЅРѕРј РїРѕСЂСЏРґРєРµ
 void TextSorter::PrintSorted()
 {
     Sort();
     PrintWords();
 }
 
-//удаление всех вхождений слова
+//СѓРґР°Р»РµРЅРёРµ РІСЃРµС… РІС…РѕР¶РґРµРЅРёР№ СЃР»РѕРІР°
 int TextSorter::RemoveWord(const char* word)
 {
     int removed = 0;
@@ -181,7 +181,7 @@ int TextSorter::RemoveWord(const char* word)
     {
         if (strcmp(words[i], word) == 0)
         {
-            //сдвигаем все последующие указатели влево
+            //СЃРґРІРёРіР°РµРј РІСЃРµ РїРѕСЃР»РµРґСѓСЋС‰РёРµ СѓРєР°Р·Р°С‚РµР»Рё РІР»РµРІРѕ
             for (int j = i; j < count - 1; j++)
                 words[j] = words[j + 1];
 

@@ -49,7 +49,7 @@ public:
     virtual ~ComplexBase() {}
 };
 
-//обычное комплексное число
+//РѕР±С‹С‡РЅРѕРµ РєРѕРјРїР»РµРєСЃРЅРѕРµ С‡РёСЃР»Рѕ
 class NormalComplex : public ComplexBase {
 private:
     float re, im;
@@ -61,7 +61,7 @@ public:
     }
 };
 
-//полярное комплексное число
+//РїРѕР»СЏСЂРЅРѕРµ РєРѕРјРїР»РµРєСЃРЅРѕРµ С‡РёСЃР»Рѕ
 class PolarComplex : public ComplexBase {
 private:
     float r, phi;

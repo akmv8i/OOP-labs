@@ -1,29 +1,29 @@
 #ifndef CLASS_H
 #define CLASS_H
 
-// массив чисел + 10 указателей на максимумы
+// РјР°СЃСЃРёРІ С‡РёСЃРµР» + 10 СѓРєР°Р·Р°С‚РµР»РµР№ РЅР° РјР°РєСЃРёРјСѓРјС‹
 class FloatArray {
 private:
-    float* data;          // массив чисел
-    int size;             // сколько чисел
-    float** topPtrs;      // 10 указателей на float
-    int topCount;         // сколько максимумов нашли
+    float* data;          // РјР°СЃСЃРёРІ С‡РёСЃРµР»
+    int size;             // СЃРєРѕР»СЊРєРѕ С‡РёСЃРµР»
+    float** topPtrs;      // 10 СѓРєР°Р·Р°С‚РµР»РµР№ РЅР° float
+    int topCount;         // СЃРєРѕР»СЊРєРѕ РјР°РєСЃРёРјСѓРјРѕРІ РЅР°С€Р»Рё
 
 public:
-    FloatArray(int n);                        // конструктор создать массив из n чисел
-    FloatArray(const FloatArray& other);      // конструктор копирования
-    ~FloatArray();                            // деструктор
+    FloatArray(int n);                        // РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃРѕР·РґР°С‚СЊ РјР°СЃСЃРёРІ РёР· n С‡РёСЃРµР»
+    FloatArray(const FloatArray& other);      // РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
+    ~FloatArray();                            // РґРµСЃС‚СЂСѓРєС‚РѕСЂ
 
-    FloatArray& operator=(const FloatArray& other); // присваивание
+    FloatArray& operator=(const FloatArray& other); // РїСЂРёСЃРІР°РёРІР°РЅРёРµ
 
-    void FillFromConsole();                      // заполнить массив
+    void FillFromConsole();                      // Р·Р°РїРѕР»РЅРёС‚СЊ РјР°СЃСЃРёРІ
 
-    void FindTop10();                    // найти 10 максимумов, настроить указатели
-    void PrintArray() const;             // вывести массив
-    void PrintTopPtrs() const;           // вывести указатели и значения
-    void ModifyViaPtr(int index, float newValue); // изменить значение через указатель
+    void FindTop10();                    // РЅР°Р№С‚Рё 10 РјР°РєСЃРёРјСѓРјРѕРІ, РЅР°СЃС‚СЂРѕРёС‚СЊ СѓРєР°Р·Р°С‚РµР»Рё
+    void PrintArray() const;             // РІС‹РІРµСЃС‚Рё РјР°СЃСЃРёРІ
+    void PrintTopPtrs() const;           // РІС‹РІРµСЃС‚Рё СѓРєР°Р·Р°С‚РµР»Рё Рё Р·РЅР°С‡РµРЅРёСЏ
+    void ModifyViaPtr(int index, float newValue); // РёР·РјРµРЅРёС‚СЊ Р·РЅР°С‡РµРЅРёРµ С‡РµСЂРµР· СѓРєР°Р·Р°С‚РµР»СЊ
 
-    int GetSize() const { return size; } // узнать размер массива
+    int GetSize() const { return size; } // СѓР·РЅР°С‚СЊ СЂР°Р·РјРµСЂ РјР°СЃСЃРёРІР°
     void* operator new(size_t size);
     void  operator delete(void* p);
 };

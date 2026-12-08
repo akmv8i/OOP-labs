@@ -7,57 +7,57 @@ int main() {
 
     const int N = 9;
 
-    cout << "1. Ââîä öåëûõ ÷èñåë" << endl;
+    cout << "1. Ð’Ð²Ð¾Ð´ Ñ†ÐµÐ»Ñ‹Ñ… Ñ‡Ð¸ÑÐµÐ»" << endl;
     int arrInt[N];
     for (int i = 0; i < N; i++) {
         arrInt[i] = readInt();
     }
 
-    cout << "Èñõîäíûé ìàññèâ: ";
+    cout << "Ð˜ÑÑ…Ð¾Ð´Ð½Ñ‹Ð¹ Ð¼Ð°ÑÑÐ¸Ð²: ";
     printArray(arrInt, N);
 
     IntArray intArr(N);
     for (int i = 0; i < N; i++) intArr.set(i, arrInt[i]);
 
-    cout << "Ìàññèâ èç êëàññà: ";
+    cout << "ÐœÐ°ÑÑÐ¸Ð² Ð¸Ð· ÐºÐ»Ð°ÑÑÐ°: ";
     intArr.print();
     intArr.solve();
 
-    cout << "\n2. Ââîä âåùåñòâåííûõ ÷èñåë" << endl;
+    cout << "\n2. Ð’Ð²Ð¾Ð´ Ð²ÐµÑ‰ÐµÑÑ‚Ð²ÐµÐ½Ð½Ñ‹Ñ… Ñ‡Ð¸ÑÐµÐ»" << endl;
     double arrDouble[N];
     for (int i = 0; i < N; i++) {
         arrDouble[i] = readDouble();
     }
     cout << fixed << setprecision(1);
 
-    cout << "Èñõîäíûé ìàññèâ: ";
+    cout << "Ð˜ÑÑ…Ð¾Ð´Ð½Ñ‹Ð¹ Ð¼Ð°ÑÑÐ¸Ð²: ";
     printArray(arrDouble, N);
 
     ArrayProcessor<double, N> doubleArr;
     for (int i = 0; i < N; i++) doubleArr.set(i, arrDouble[i]);
 
-    cout << "Ìàññèâ èç êëàññà: ";
+    cout << "ÐœÐ°ÑÑÐ¸Ð² Ð¸Ð· ÐºÐ»Ð°ÑÑÐ°: ";
     doubleArr.print();
     doubleArr.solve();
 
-    cout << "\n3. Ââîä ñèìâîëîâ" << endl;
+    cout << "\n3. Ð’Ð²Ð¾Ð´ ÑÐ¸Ð¼Ð²Ð¾Ð»Ð¾Ð²" << endl;
     char arrChar[N];
     for (int i = 0; i < N; i++) {
         arrChar[i] = readChar();
     }
 
-    cout << "Èñõîäíûé ìàññèâ: ";
+    cout << "Ð˜ÑÑ…Ð¾Ð´Ð½Ñ‹Ð¹ Ð¼Ð°ÑÑÐ¸Ð²: ";
     printArray(arrChar, N);
 
     ArrayProcessor<char, N> charArr;
     for (int i = 0; i < N; i++) charArr.set(i, arrChar[i]);
 
-    cout << "Ìàññèâ èç êëàññà: ";
+    cout << "ÐœÐ°ÑÑÐ¸Ð² Ð¸Ð· ÐºÐ»Ð°ÑÑÐ°: ";
     charArr.print();
     charArr.solve();
 
-    cout << "\n4. Äåìîíñòðàöèÿ my_print" << endl;
-    my_print("÷èñëî = %d\n", 10);
+    cout << "\n4. Ð”ÐµÐ¼Ð¾Ð½ÑÑ‚Ñ€Ð°Ñ†Ð¸Ñ my_print" << endl;
+    my_print("Ñ‡Ð¸ÑÐ»Ð¾ = %d\n", 10);
 
     return 0;
 }

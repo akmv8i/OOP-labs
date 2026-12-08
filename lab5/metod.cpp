@@ -19,7 +19,7 @@ CMPLX CMPLX::Cmul(float what) {
 void CMPLX::Print() {
     cout << "(" << re << ", " << im << ")";
 }
-//ïåðåãðóçêà ôóíêöèè
+//Ð¿ÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° Ñ„ÑƒÐ½ÐºÑ†Ð¸Ð¸
 CMPLX CMPLX::Add(float what) {
     return CMPLX(re + what, im);
 }
@@ -27,7 +27,7 @@ CMPLX CMPLX::Add(float what) {
 CMPLX CMPLX::Add(float real, float imag) {
     return CMPLX(re + real, im + imag);
 }
-//ïåðåãðóçêà îïåðàòðîâ
+//Ð¿ÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° Ð¾Ð¿ÐµÑ€Ð°Ñ‚Ñ€Ð¾Ð²
 CMPLX CMPLX::operator+(const CMPLX& other) const {
     return CMPLX(re + other.re, im + other.im);
 }
@@ -50,7 +50,7 @@ CMPLX CMPLX::operator/(const CMPLX& other) const {
     return CMPLX((re * other.re + im * other.im) / denom,
         (im * other.re - re * other.im) / denom);
 }
-//ïåðåãðóçêà ++ è --
+//Ð¿ÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° ++ Ð¸ --
 CMPLX& CMPLX::operator++() {
     re += 1.0f;
     return *this;
@@ -72,7 +72,7 @@ CMPLX CMPLX::operator--(int) {
     re -= 1.0f;
     return tmp;
 }
-//ïåðåãðóçêà îïåðàòîðîâ ñðàâíåíèÿ
+//Ð¿ÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° Ð¾Ð¿ÐµÑ€Ð°Ñ‚Ð¾Ñ€Ð¾Ð² ÑÑ€Ð°Ð²Ð½ÐµÐ½Ð¸Ñ
 bool CMPLX::operator==(const CMPLX& other) const {
     return re == other.re && im == other.im;
 }
@@ -92,7 +92,7 @@ bool CMPLX::operator>(const CMPLX& other) const {
 bool CMPLX::operator<(const CMPLX& other) const {
     return (re * re + im * im) < (other.re * other.re + other.im * other.im);
 }
-//ïåðåãðóçêà () è []
+//Ð¿ÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° () Ð¸ []
 float CMPLX::operator()() const {
     return sqrt(re * re + im * im);
 }
@@ -100,13 +100,13 @@ float CMPLX::operator()() const {
 float& CMPLX::operator[](int index) {
     return (index == 0) ? re : im;
 }
-//ïåðåãðóçêà new è delete
+//Ð¿ÐµÑ€ÐµÐ³Ñ€ÑƒÐ·ÐºÐ° new Ð¸ delete
 void* CMPLX::operator new(size_t size) {
-    cout << "âûäåëåíî " << size << " áàéò ïàìÿòè" << endl;
+    cout << "Ð²Ñ‹Ð´ÐµÐ»ÐµÐ½Ð¾ " << size << " Ð±Ð°Ð¹Ñ‚ Ð¿Ð°Ð¼ÑÑ‚Ð¸" << endl;
     return malloc(size);
 }
 
 void CMPLX::operator delete(void* ptr) {
-    cout << "ïàìÿòü îñâîáîæäåíà" << endl;
+    cout << "Ð¿Ð°Ð¼ÑÑ‚ÑŒ Ð¾ÑÐ²Ð¾Ð±Ð¾Ð¶Ð´ÐµÐ½Ð°" << endl;
     free(ptr);
 }

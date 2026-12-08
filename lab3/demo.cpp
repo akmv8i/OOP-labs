@@ -7,7 +7,7 @@ using namespace std;
 int main() {
     setlocale(LC_ALL, "Ru");
     int n;
-    cout << "Ñêîëüêî ÷èñåë áóäåò â ìàññèâå? ";
+    cout << "Ð¡ÐºÐ¾Ð»ÑŒÐºÐ¾ Ñ‡Ð¸ÑÐµÐ» Ð±ÑƒÐ´ÐµÑ‚ Ð² Ð¼Ð°ÑÑÐ¸Ð²Ðµ? ";
     cin >> n;
 
     FloatArray* arr = new FloatArray(n);
@@ -26,9 +26,9 @@ int main() {
 
     int* p = new (buffer) int(42);
 
-    cout << "Çíà÷åíèå: " << *p << "\n";
-    cout << "Àäðåñ áóôåðà:  " << (void*)buffer << "\n";
-    cout << "Àäðåñ îáúåêòà: " << (void*)p << "\n";
+    cout << "Ð—Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ: " << *p << "\n";
+    cout << "ÐÐ´Ñ€ÐµÑ Ð±ÑƒÑ„ÐµÑ€Ð°:  " << (void*)buffer << "\n";
+    cout << "ÐÐ´Ñ€ÐµÑ Ð¾Ð±ÑŠÐµÐºÑ‚Ð°: " << (void*)p << "\n";
 
     return 0;
 }

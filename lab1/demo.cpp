@@ -5,51 +5,51 @@ int main()
 {
     setlocale(LC_ALL, "Russian");
 
-    cout << "1. Ñîçäàíèå îáúåêòîâ" << endl;
+    cout << "1. Ð¡Ð¾Ð·Ð´Ð°Ð½Ð¸Ðµ Ð¾Ð±ÑŠÐµÐºÑ‚Ð¾Ð²" << endl;
 
-    CMPLX z0;                      //êîíñòðóêòîð ïî óìîë÷àíèþ
-    CMPLX z4(7.0f);                //êîíñòðóêòîð ñ îäíèì ïàðàìåòðîì
-    CMPLX z1(3.0f, 4.0f);          //êñòðóêòîð (real, imag)
+    CMPLX z0;                      //ÐºÐ¾Ð½ÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ
+    CMPLX z4(7.0f);                //ÐºÐ¾Ð½ÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ Ñ Ð¾Ð´Ð½Ð¸Ð¼ Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ð¾Ð¼
+    CMPLX z1(3.0f, 4.0f);          //ÐºÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ (real, imag)
     CMPLX z2(1.5f, -2.5f);         
     CMPLX z3(-1.0f, 1.0f);         
 
-    // êîíñòðóêòîð êîïèðîâàíèÿ
+    // ÐºÐ¾Ð½ÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ
     CMPLX zcopy(z1);               
 
     cout << endl;
 
 
-    cout << "2. Âûâîä îáúåêòîâ (Print)" << endl;
+    cout << "2. Ð’Ñ‹Ð²Ð¾Ð´ Ð¾Ð±ÑŠÐµÐºÑ‚Ð¾Ð² (Print)" << endl;
 
     cout << "z0 = "; z0.Print();     cout << endl;
-    cout << "z4 = "; z4.Print();     cout << " (ñ îäíèì ïàðàìåòðîì)" << endl;
+    cout << "z4 = "; z4.Print();     cout << " (Ñ Ð¾Ð´Ð½Ð¸Ð¼ Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ð¾Ð¼)" << endl;
     cout << "z1 = "; z1.Print();     cout << endl;
     cout << "z2 = "; z2.Print();     cout << endl;
     cout << "z3 = "; z3.Print();     cout << endl;
-    cout << "zcopy = "; zcopy.Print();  cout << " (êîïèÿ z1)" << endl;
+    cout << "zcopy = "; zcopy.Print();  cout << " (ÐºÐ¾Ð¿Ð¸Ñ z1)" << endl;
 
     cout << endl;
 
 
-    cout << "3. Èçìåíåíèå ÷èñëà (Setcompl)" << endl;
+    cout << "3. Ð˜Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸Ðµ Ñ‡Ð¸ÑÐ»Ð° (Setcompl)" << endl;
 
     CMPLX z5;
-    cout << "z5 (äî) = "; z5.Print(); cout << endl;
+    cout << "z5 (Ð´Ð¾) = "; z5.Print(); cout << endl;
 
     z5.Setcompl(9.0f, -3.0f);
-    cout << "z5 (ïîñëå Setcompl(9, -3)) = "; z5.Print(); cout << endl;
+    cout << "z5 (Ð¿Ð¾ÑÐ»Ðµ Setcompl(9, -3)) = "; z5.Print(); cout << endl;
 
     cout << endl;
 
 
-    cout << "4. Ñëîæåíèå (Add)" << endl;
+    cout << "4. Ð¡Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ (Add)" << endl;
 
     cout << "z1 = "; z1.Print(); cout << endl;
     cout << "z2 = "; z2.Print(); cout << endl;
 
     CMPLX sum1 = z1.Add(z2);
     cout << "z1.Add(z2) = "; sum1.Print(); cout << endl;
-    cout << "Ïðîâåðêà: (3+1.5, 4+(-2.5)) = (4.5, 1.5)" << endl;
+    cout << "ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°: (3+1.5, 4+(-2.5)) = (4.5, 1.5)" << endl;
     cout << endl;
 
     cout << "z3 = "; z3.Print(); cout << endl;
@@ -57,26 +57,26 @@ int main()
 
     CMPLX sum2 = z3.Add(z1);
     cout << "z3.Add(z1) = "; sum2.Print(); cout << endl;
-    cout << "Ïðîâåðêà: (-1+3, 1+4) = (2, 5)" << endl;
+    cout << "ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°: (-1+3, 1+4) = (2, 5)" << endl;
     cout << endl;
 
 
-    cout << "5. Óìíîæåíèå íà äåéñòâèòåëüíîå ÷èñëî (Cmul)" << endl;
+    cout << "5. Ð£Ð¼Ð½Ð¾Ð¶ÐµÐ½Ð¸Ðµ Ð½Ð° Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾Ðµ Ñ‡Ð¸ÑÐ»Ð¾ (Cmul)" << endl;
 
     cout << "z1 = "; z1.Print(); cout << endl;
 
     CMPLX mul1 = z1.Cmul(2.0f);
     cout << "z1.Cmul(2) = "; mul1.Print(); cout << endl;
-    cout << "Ïðîâåðêà: (3*2, 4*2) = (6, 8)" << endl;
+    cout << "ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°: (3*2, 4*2) = (6, 8)" << endl;
     cout << endl;
 
     CMPLX mul2 = z2.Cmul(-1.0f);
     cout << "z2.Cmul(-1) = "; mul2.Print(); cout << endl;
-    cout << "Ïðîâåðêà: (1.5*(-1), -2.5*(-1)) = (-1.5, 2.5)" << endl;
+    cout << "ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°: (1.5*(-1), -2.5*(-1)) = (-1.5, 2.5)" << endl;
     cout << endl;
 
 
-    cout << "6. Êîìáèíèðîâàííûå îïåðàöèè" << endl;
+    cout << "6. ÐšÐ¾Ð¼Ð±Ð¸Ð½Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ðµ Ð¾Ð¿ÐµÑ€Ð°Ñ†Ð¸Ð¸" << endl;
 
     CMPLX a(2.0f, 3.0f);
     CMPLX b(4.0f, -1.0f);
@@ -89,7 +89,7 @@ int main()
 
     CMPLX step2 = step1.Cmul(2.0f);
     cout << "(a.Add(b)).Cmul(2) = "; step2.Print(); cout << endl;
-    cout << "Ïðîâåðêà: ((2+4)*2, (3+(-1))*2) = (12, 4)" << endl;
+    cout << "ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°: ((2+4)*2, (3+(-1))*2) = (12, 4)" << endl;
     cout << endl;
 
     return 0;

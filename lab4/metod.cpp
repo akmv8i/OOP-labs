@@ -1,23 +1,23 @@
 #include "class.h"
 
 CMPLX::CMPLX() : re(0.0f), im(0.0f) {
-    cout << "Создан объект по умолчанию (0, 0)" << endl;
+    cout << "РЎРѕР·РґР°РЅ РѕР±СЉРµРєС‚ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ (0, 0)" << endl;
 }
 
 CMPLX::CMPLX(float real) : re(real), im(0.0f) {
-    cout << "Создан объект с одним параметром (" << re << ", 0)" << endl;
+    cout << "РЎРѕР·РґР°РЅ РѕР±СЉРµРєС‚ СЃ РѕРґРЅРёРј РїР°СЂР°РјРµС‚СЂРѕРј (" << re << ", 0)" << endl;
 }
 
 CMPLX::CMPLX(float real, float imag) : re(real), im(imag) {
-    cout << "Создан объект (" << re << ", " << im << ")" << endl;
+    cout << "РЎРѕР·РґР°РЅ РѕР±СЉРµРєС‚ (" << re << ", " << im << ")" << endl;
 }
 
 CMPLX::CMPLX(const CMPLX& other) : re(other.re), im(other.im) {
-    cout << "Создан объект копированием (" << re << ", " << im << ")" << endl;
+    cout << "РЎРѕР·РґР°РЅ РѕР±СЉРµРєС‚ РєРѕРїРёСЂРѕРІР°РЅРёРµРј (" << re << ", " << im << ")" << endl;
 }
 
 CMPLX::~CMPLX() {
-    cout << "Уничтожен объект (" << re << ", " << im << ")" << endl;
+    cout << "РЈРЅРёС‡С‚РѕР¶РµРЅ РѕР±СЉРµРєС‚ (" << re << ", " << im << ")" << endl;
 }
 
 void CMPLX::Setcompl(float real, float imag) {
@@ -38,24 +38,24 @@ void CMPLX::Print() {
 }
 
 CMPLX_EXT::CMPLX_EXT() : CMPLX() {
-    cout << "Создан объект-наследник" << endl;
+    cout << "РЎРѕР·РґР°РЅ РѕР±СЉРµРєС‚-РЅР°СЃР»РµРґРЅРёРє" << endl;
 }
 
 CMPLX_EXT::CMPLX_EXT(float real, float imag) : CMPLX(real, imag) {
-    cout << "Создан объект-наследник" << endl;
+    cout << "РЎРѕР·РґР°РЅ РѕР±СЉРµРєС‚-РЅР°СЃР»РµРґРЅРёРє" << endl;
 }
 
 CMPLX_EXT::~CMPLX_EXT() {
-    cout << "Уничтожен объект-наследник" << endl;
+    cout << "РЈРЅРёС‡С‚РѕР¶РµРЅ РѕР±СЉРµРєС‚-РЅР°СЃР»РµРґРЅРёРє" << endl;
 }
 
 CMPLX CMPLX_EXT::Add(CMPLX what) {
-    cout << " >> Вызван Add() из CMPLX_EXT " << endl;
+    cout << " >> Р’С‹Р·РІР°РЅ Add() РёР· CMPLX_EXT " << endl;
     return CMPLX(getRe() + what.getRe(), getIm() + what.getIm());
 }
 
 CMPLX CMPLX_EXT::Cmul(float what) {
-    cout << " >> Вызван Cmul() из CMPLX_EXT " << endl;
+    cout << " >> Р’С‹Р·РІР°РЅ Cmul() РёР· CMPLX_EXT " << endl;
     return CMPLX(getRe() * what, getIm() * what);
 }
 

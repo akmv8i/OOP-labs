@@ -9,18 +9,18 @@ int main()
     TextSorter ts;
 
     const char* text = "banana apple cherry mango lemon kiwi grape date egg";
-    cout << "Èñõîäíûé òåêñò:" << endl;
+    cout << "Ð˜ÑÑ…Ð¾Ð´Ð½Ñ‹Ð¹ Ñ‚ÐµÐºÑÑ‚:" << endl;
     cout << "  " << text << endl << endl;
 
     ts.SetText(text);
     ts.Split();
 
-    cout << "Ñëîâà â èñõîäíîì ïîðÿäêå (ïîðÿäîê â òåêñòå):" << endl;
+    cout << "Ð¡Ð»Ð¾Ð²Ð° Ð² Ð¸ÑÑ…Ð¾Ð´Ð½Ð¾Ð¼ Ð¿Ð¾Ñ€ÑÐ´ÐºÐµ (Ð¿Ð¾Ñ€ÑÐ´Ð¾Ðº Ð² Ñ‚ÐµÐºÑÑ‚Ðµ):" << endl;
     cout << "  ";
     ts.PrintWords();
     cout << endl;
 
-    cout << "Ñëîâà â àëôàâèòíîì ïîðÿäêå:" << endl;
+    cout << "Ð¡Ð»Ð¾Ð²Ð° Ð² Ð°Ð»Ñ„Ð°Ð²Ð¸Ñ‚Ð½Ð¾Ð¼ Ð¿Ð¾Ñ€ÑÐ´ÐºÐµ:" << endl;
     cout << "  ";
     ts.PrintSorted();
     cout << endl;
@@ -31,7 +31,7 @@ int main()
     ts.Sort();
     clock_t end1 = clock();
     double t1 = (double)(end1 - start1) / CLOCKS_PER_SEC;
-    cout << "Âðåìÿ ñîðòèðîâêè ïóçûðüêîì: " << t1 << " ñåê" << endl;
+    cout << "Ð’Ñ€ÐµÐ¼Ñ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ¸ Ð¿ÑƒÐ·Ñ‹Ñ€ÑŒÐºÐ¾Ð¼: " << t1 << " ÑÐµÐº" << endl;
     cout << "  ";
     ts.PrintWords();
     cout << endl;
@@ -42,7 +42,7 @@ int main()
     ts.SortSelection();
     clock_t end2 = clock();
     double t2 = (double)(end2 - start2) / CLOCKS_PER_SEC;
-    cout << "Âðåìÿ ñîðòèðîâêè âûáîðîì: " << t2 << " ñåê" << endl;
+    cout << "Ð’Ñ€ÐµÐ¼Ñ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ¸ Ð²Ñ‹Ð±Ð¾Ñ€Ð¾Ð¼: " << t2 << " ÑÐµÐº" << endl;
     cout << "  ";
     ts.PrintWords();
     cout << endl;
@@ -50,8 +50,8 @@ int main()
     ts.SetText(text);
     ts.Split();
     int removed = ts.RemoveWord("cherry");
-    cout << "Óäàëåíî ñëîâ: " << removed << endl;
-    cout << "Ñëîâà ïîñëå óäàëåíèÿ:" << endl;
+    cout << "Ð£Ð´Ð°Ð»ÐµÐ½Ð¾ ÑÐ»Ð¾Ð²: " << removed << endl;
+    cout << "Ð¡Ð»Ð¾Ð²Ð° Ð¿Ð¾ÑÐ»Ðµ ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ñ:" << endl;
     cout << "  ";
     ts.PrintWords();
     cout << endl;

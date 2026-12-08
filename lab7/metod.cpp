@@ -15,14 +15,14 @@ CMPLX CMPLX::Cmul(float what) {
 void CMPLX::Print() {
     cout << "(" << re << ", " << im << ")";
 }
-//ïîòîêîâûé âûâîä
+//Ð¿Ð¾Ñ‚Ð¾ÐºÐ¾Ð²Ñ‹Ð¹ Ð²Ñ‹Ð²Ð¾Ð´
 ostream& operator<<(ostream& os, const CMPLX& c) {
     os << "(" << c.re << ", " << c.im << ")";
     return os;
 }
-//ïîòîêîâûé ââîä
+//Ð¿Ð¾Ñ‚Ð¾ÐºÐ¾Ð²Ñ‹Ð¹ Ð²Ð²Ð¾Ð´
 istream& operator>>(istream& is, CMPLX& c) {
-    //ââîä re im ÷åðåç ïðîáåë
+    //Ð²Ð²Ð¾Ð´ re im Ñ‡ÐµÑ€ÐµÐ· Ð¿Ñ€Ð¾Ð±ÐµÐ»
     is >> c.re >> c.im;
     return is;
 }

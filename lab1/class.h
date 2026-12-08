@@ -7,16 +7,16 @@ using namespace std;
 class CMPLX
 {
 public:
-    CMPLX();                          //инициализация (0, 0)
-    CMPLX(float real);                //конструктор с одним параметром
-    CMPLX(float real, float imag);    //инициализация (real, imag)
-    CMPLX(const CMPLX& other);        //конструктор копирования
-    ~CMPLX();                         //деструктор
+    CMPLX();                          //РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ (0, 0)
+    CMPLX(float real);                //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РѕРґРЅРёРј РїР°СЂР°РјРµС‚СЂРѕРј
+    CMPLX(float real, float imag);    //РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ (real, imag)
+    CMPLX(const CMPLX& other);        //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
+    ~CMPLX();                         //РґРµСЃС‚СЂСѓРєС‚РѕСЂ
 
-    void Setcompl(float real, float imag);  //изменение числа
-    CMPLX Add(CMPLX what);                  //сложение
-    CMPLX Cmul(float what);                 //умножение на действительное число
-    void Print();                           //вывод в виде (re, im)
+    void Setcompl(float real, float imag);  //РёР·РјРµРЅРµРЅРёРµ С‡РёСЃР»Р°
+    CMPLX Add(CMPLX what);                  //СЃР»РѕР¶РµРЅРёРµ
+    CMPLX Cmul(float what);                 //СѓРјРЅРѕР¶РµРЅРёРµ РЅР° РґРµР№СЃС‚РІРёС‚РµР»СЊРЅРѕРµ С‡РёСЃР»Рѕ
+    void Print();                           //РІС‹РІРѕРґ РІ РІРёРґРµ (re, im)
 
 private:
     float re;

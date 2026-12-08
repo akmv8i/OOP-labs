@@ -5,55 +5,55 @@ int main()
 {
     setlocale(LC_ALL, "Russian");
 
-    cout << "ÄÅÌÎÍÑÒÐÀÖÈß ÏÎËÈÌÎÐÔÈÇÌÀ" << endl;
+    cout << "Ð”Ð•ÐœÐžÐÐ¡Ð¢Ð ÐÐ¦Ð˜Ð¯ ÐŸÐžÐ›Ð˜ÐœÐžÐ Ð¤Ð˜Ð—ÐœÐ" << endl;
 
     CMPLX baseObj(3.0f, 4.0f);
     CMPLX_EXT extObj(1.5f, -2.5f);
 
-    //óêàçàòåëè íà áàçîâûé êëàññ ïîëèìîðôèçì
+    //ÑƒÐºÐ°Ð·Ð°Ñ‚ÐµÐ»Ð¸ Ð½Ð° Ð±Ð°Ð·Ð¾Ð²Ñ‹Ð¹ ÐºÐ»Ð°ÑÑ Ð¿Ð¾Ð»Ð¸Ð¼Ð¾Ñ€Ñ„Ð¸Ð·Ð¼
     CMPLX* ptr1 = &baseObj;
     CMPLX* ptr2 = &extObj;
 
-    cout << "\n1. Âûçîâ Print() ÷åðåç óêàçàòåëè:" << endl;
-    cout << "Áàçîâûé îáúåêò: "; ptr1->Print(); cout << endl;
-    cout << "Íàñëåäíèê:      "; ptr2->Print(); cout << endl;
+    cout << "\n1. Ð’Ñ‹Ð·Ð¾Ð² Print() Ñ‡ÐµÑ€ÐµÐ· ÑƒÐºÐ°Ð·Ð°Ñ‚ÐµÐ»Ð¸:" << endl;
+    cout << "Ð‘Ð°Ð·Ð¾Ð²Ñ‹Ð¹ Ð¾Ð±ÑŠÐµÐºÑ‚: "; ptr1->Print(); cout << endl;
+    cout << "ÐÐ°ÑÐ»ÐµÐ´Ð½Ð¸Ðº:      "; ptr2->Print(); cout << endl;
 
-    cout << "\n2. Âûçîâ Add() ÷åðåç óêàçàòåëè:" << endl;
+    cout << "\n2. Ð’Ñ‹Ð·Ð¾Ð² Add() Ñ‡ÐµÑ€ÐµÐ· ÑƒÐºÐ°Ð·Ð°Ñ‚ÐµÐ»Ð¸:" << endl;
     CMPLX result1 = ptr1->Add(CMPLX(1.0f, 1.0f));
-    cout << "Ðåçóëüòàò áàçîâîãî: "; result1.Print(); cout << endl;
+    cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð±Ð°Ð·Ð¾Ð²Ð¾Ð³Ð¾: "; result1.Print(); cout << endl;
 
     CMPLX result2 = ptr2->Add(CMPLX(1.0f, 1.0f));
-    cout << "Ðåçóëüòàò íàñëåäíèêà: "; result2.Print(); cout << endl;
+    cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð½Ð°ÑÐ»ÐµÐ´Ð½Ð¸ÐºÐ°: "; result2.Print(); cout << endl;
 
-    cout << "\n3. Âûçîâ Cmul() ÷åðåç óêàçàòåëè:" << endl;
+    cout << "\n3. Ð’Ñ‹Ð·Ð¾Ð² Cmul() Ñ‡ÐµÑ€ÐµÐ· ÑƒÐºÐ°Ð·Ð°Ñ‚ÐµÐ»Ð¸:" << endl;
     CMPLX res_mul1 = ptr1->Cmul(2.0f);
-    cout << "Ðåçóëüòàò áàçîâîãî: "; res_mul1.Print(); cout << endl;
+    cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð±Ð°Ð·Ð¾Ð²Ð¾Ð³Ð¾: "; res_mul1.Print(); cout << endl;
 
     CMPLX res_mul2 = ptr2->Cmul(2.0f);
-    cout << "Ðåçóëüòàò íàñëåäíèêà: "; res_mul2.Print(); cout << endl;
+    cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð½Ð°ÑÐ»ÐµÐ´Ð½Ð¸ÐºÐ°: "; res_mul2.Print(); cout << endl;
 
-    cout << "\nÄÅÌÎÍÑÒÐÀÖÈß ÀÁÑÒÐÀÊÒÍÎÃÎ ÊËÀÑÑÀ" << endl;
+    cout << "\nÐ”Ð•ÐœÐžÐÐ¡Ð¢Ð ÐÐ¦Ð˜Ð¯ ÐÐ‘Ð¡Ð¢Ð ÐÐšÐ¢ÐÐžÐ“Ðž ÐšÐ›ÐÐ¡Ð¡Ð" << endl;
 
     ComplexBase* ptrA = new NormalComplex(3.0f, 4.0f);
     ComplexBase* ptrB = new PolarComplex(5.0f, 0.927f);
 
-    cout << "Îáû÷íîå ÷èñëî:  "; ptrA->Print();
-    cout << "Ïîëÿðíîå ÷èñëî: "; ptrB->Print();
+    cout << "ÐžÐ±Ñ‹Ñ‡Ð½Ð¾Ðµ Ñ‡Ð¸ÑÐ»Ð¾:  "; ptrA->Print();
+    cout << "ÐŸÐ¾Ð»ÑÑ€Ð½Ð¾Ðµ Ñ‡Ð¸ÑÐ»Ð¾: "; ptrB->Print();
 
     delete ptrA;
     delete ptrB;
 
-    cout << "\nÄÅÌÎÍÑÒÐÀÖÈß dynamic_cast" << endl;
+    cout << "\nÐ”Ð•ÐœÐžÐÐ¡Ð¢Ð ÐÐ¦Ð˜Ð¯ dynamic_cast" << endl;
 
     CMPLX_EXT* test1 = dynamic_cast<CMPLX_EXT*>(ptr1);
     if (test1 == nullptr) {
-        cout << "ptr1 — íå íàñëåäíèê" << endl;
+        cout << "ptr1 â€” Ð½Ðµ Ð½Ð°ÑÐ»ÐµÐ´Ð½Ð¸Ðº" << endl;
     }
 
     CMPLX_EXT* test2 = dynamic_cast<CMPLX_EXT*>(ptr2);
     if (test2 != nullptr) {
-        cout << "ptr2 — íàñëåäíèê" << endl;
+        cout << "ptr2 â€” Ð½Ð°ÑÐ»ÐµÐ´Ð½Ð¸Ðº" << endl;
     }
-    cout << "\nÏðîãðàììà çàâåðøåíà. Âûçîâ äåñòðóêòîðîâ:" << endl;
+    cout << "\nÐŸÑ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ð° Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð°. Ð’Ñ‹Ð·Ð¾Ð² Ð´ÐµÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€Ð¾Ð²:" << endl;
     return 0;
 }

@@ -18,7 +18,7 @@ public:
     CMPLX Add(CMPLX what);
     CMPLX Cmul(float what);
     void Print();
-    //перегрузка операторов потокового ввода и вывода
+    //РїРµСЂРµРіСЂСѓР·РєР° РѕРїРµСЂР°С‚РѕСЂРѕРІ РїРѕС‚РѕРєРѕРІРѕРіРѕ РІРІРѕРґР° Рё РІС‹РІРѕРґР°
     friend ostream& operator<<(ostream& os, const CMPLX& c);
     friend istream& operator>>(istream& is, CMPLX& c);
 };
